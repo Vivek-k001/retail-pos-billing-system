@@ -51,7 +51,7 @@
 }
 
 .filter-input:focus {
-  border-color: #c00026;
+  border-color: #2563eb;
 }
 
 .status-badge {
@@ -69,8 +69,8 @@
 }
 
 .status-badge.voided {
-  background-color: #ffeef0;
-  color: #c00026;
+  background-color: #eff6ff;
+  color: #2563eb;
 }
 
 /* Modal Styling */
@@ -149,7 +149,7 @@
 }
 
 .btn-void {
-  background-color: #c00026;
+  background-color: #2563eb;
   color: white;
   border: none;
   padding: 5px 10px;
@@ -164,7 +164,7 @@
 }
 
 .btn-void:hover:not(:disabled) {
-  background-color: #9a001e;
+  background-color: #1d4ed8;
 }
 
 .btn-void:disabled {

@@ -2,7 +2,7 @@
   "name": "retail-pos-billing-system",
   "version": "1.1.0",
   "description": "Retail POS - Point of Sale, Tax Invoicing & Inventory Desktop Application",
-  "author": "Portfolio Project",
+  "author": "Vivek <vk3699010@gmail.com>",
   "private": true,
   "main": "main.js",
   "scripts": {
@@ -55,6 +55,7 @@
       ],
       "category": "public.app-category.business",
       "icon": "frontend/public/logo.png",
+      "artifactName": "Retail-POS-macOS.${ext}",
       "identity": null
     },
     "linux": {
@@ -62,8 +63,10 @@
         "AppImage",
         "deb"
       ],
+      "maintainer": "Vivek <vk3699010@gmail.com>",
       "category": "Office",
-      "icon": "frontend/public/logo.png"
+      "icon": "frontend/public/logo.png",
+      "artifactName": "Retail-POS-Linux.${ext}"
     },
     "dmg": {
       "title": "Retail POS"
@@ -74,6 +77,7 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "Retail POS",
+      "artifactName": "Retail-POS-Windows-Setup.${ext}",
       "installerSidebar": "frontend/public/installer-sidebar.bmp",
       "uninstallerSidebar": "frontend/public/installer-sidebar.bmp",
       "installerHeader": "frontend/public/installer-header.bmp"

@@ -9,6 +9,7 @@ import MonthlyReport from "./pages/monthlyReport";
 import InvoiceEntry from "./pages/invoiceEntry";
 import ProductManagement from "./pages/productManagement";
 import InvoicesHistory from "./pages/invoicesHistory";
+import SettingsPage from "./pages/settings";
 
 const ProtectedRoute = ({ children, session, allowedRoles }) => {
   if (!session?.token) return <Navigate to="/" replace />;
@@ -65,6 +66,16 @@ function App() {
       setLoading(false);
     }
   }, [api, session]);
+
+  useEffect(() => {
+    const applyDarkMode = () => {
+      const isDark = localStorage.getItem("pos-dark-mode") === "true";
+      document.documentElement.classList.toggle("dark-mode", isDark);
+    };
+    applyDarkMode();
+    window.addEventListener("pos-settings-updated", applyDarkMode);
+    return () => window.removeEventListener("pos-settings-updated", applyDarkMode);
+  }, []);
 
   useEffect(() => {
     loadData();
@@ -154,6 +165,14 @@ function App() {
           element={
             <ProtectedRoute session={session} allowedRoles={["admin"]}>
               <InvoicesHistory invoices={invoices} onRefresh={loadData} api={api} />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/settings"
+          element={
+            <ProtectedRoute session={session} allowedRoles={["admin"]}>
+              <SettingsPage api={api} session={session} onRefresh={loadData} />
             </ProtectedRoute>
           }
         />

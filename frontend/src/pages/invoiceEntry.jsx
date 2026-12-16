@@ -602,8 +602,8 @@ const InvoiceEntry = ({ productsCatalog = [], onCreateInvoice, onRefresh, invoic
                         padding: "8px 12px",
                         cursor: "pointer",
                         borderBottom: "1px solid #eee",
-                        background: isHighlighted ? "#fff0f2" : "#fff",
-                        borderLeft: isHighlighted ? "3px solid #c00026" : "3px solid transparent"
+                        background: isHighlighted ? "#eff6ff" : "#fff",
+                        borderLeft: isHighlighted ? "3px solid #2563eb" : "3px solid transparent"
                       }}
                     >
                       <strong>{c.name}</strong>
@@ -667,8 +667,8 @@ const InvoiceEntry = ({ productsCatalog = [], onCreateInvoice, onRefresh, invoic
                         padding: "8px 12px",
                         cursor: "pointer",
                         borderBottom: "1px solid #eee",
-                        background: isHighlighted ? "#fff0f2" : "#fff",
-                        borderLeft: isHighlighted ? "3px solid #c00026" : "3px solid transparent"
+                        background: isHighlighted ? "#eff6ff" : "#fff",
+                        borderLeft: isHighlighted ? "3px solid #2563eb" : "3px solid transparent"
                       }}
                     >
                       <strong>{c.contact}</strong>
@@ -723,8 +723,8 @@ const InvoiceEntry = ({ productsCatalog = [], onCreateInvoice, onRefresh, invoic
                 justifyContent: "space-between",
                 gap: "10px",
                 background: (message.startsWith("Saved") || message.includes("already saved")) ? "#d4edda" : "#fff2f4",
-                color: (message.startsWith("Saved") || message.includes("already saved")) ? "#155724" : "#c00026",
-                border: (message.startsWith("Saved") || message.includes("already saved")) ? "1px solid #c3e6cb" : "1px solid #f5c2c7"
+                color: (message.startsWith("Saved") || message.includes("already saved")) ? "#155724" : "#2563eb",
+                border: (message.startsWith("Saved") || message.includes("already saved")) ? "1px solid #c3e6cb" : "1px solid #bfdbfe"
               }}
             >
               <span>{message}</span>
@@ -830,8 +830,8 @@ const InvoiceEntry = ({ productsCatalog = [], onCreateInvoice, onRefresh, invoic
                                     padding: "8px 12px",
                                     cursor: "pointer",
                                     borderBottom: "1px solid #eee",
-                                    background: isHighlighted ? "#fff0f2" : (isOutOfStock ? "#fff8f8" : "#fff"),
-                                    borderLeft: isHighlighted ? "3px solid #c00026" : "3px solid transparent"
+                                    background: isHighlighted ? "#eff6ff" : (isOutOfStock ? "#f8fafc" : "#fff"),
+                                    borderLeft: isHighlighted ? "3px solid #2563eb" : "3px solid transparent"
                                   }}
                                 >
                                   <strong>{product.name}</strong>
@@ -841,7 +841,7 @@ const InvoiceEntry = ({ productsCatalog = [], onCreateInvoice, onRefresh, invoic
                                     </span>
                                   )}
                                   {isOutOfStock ? (
-                                    <span style={{ display: "block", fontSize: "11px", color: "#c00026", fontWeight: "bold" }}>
+                                    <span style={{ display: "block", fontSize: "11px", color: "#2563eb", fontWeight: "bold" }}>
                                       Out of Stock (0 available{unitsInOther > 0 ? ` — ${unitsInOther} already added in invoice` : ""})
                                     </span>
                                   ) : (
@@ -864,15 +864,15 @@ const InvoiceEntry = ({ productsCatalog = [], onCreateInvoice, onRefresh, invoic
                           placeholder="0"
                           style={{
                             width: 60,
-                            outline: isStockExceeded ? "2px solid #c00026" : "none",
-                            borderColor: isStockExceeded ? "#c00026" : undefined
+                            outline: isStockExceeded ? "2px solid #2563eb" : "none",
+                            borderColor: isStockExceeded ? "#2563eb" : undefined
                           }}
                         />
                       </td>
                       <td
                         style={{
                           fontWeight: 600,
-                          color: (catalogStock <= 0 || isStockExceeded) ? "#c00026" : (catalogStock < 10 ? "#e6a23c" : "#2a7d4f"),
+                          color: (catalogStock <= 0 || isStockExceeded) ? "#2563eb" : (catalogStock < 10 ? "#e6a23c" : "#2a7d4f"),
                           textAlign: "center"
                         }}
                       >
@@ -880,7 +880,7 @@ const InvoiceEntry = ({ productsCatalog = [], onCreateInvoice, onRefresh, invoic
                           <div>
                             <span>{catalogStock}</span>
                             {isStockExceeded && (
-                              <span style={{ color: "#c00026", fontSize: "11px", fontWeight: "bold", display: "block" }}>
+                              <span style={{ color: "#2563eb", fontSize: "11px", fontWeight: "bold", display: "block" }}>
                                 ({totalUsedAcrossAllRows} entered!)
                               </span>
                             )}
@@ -963,8 +963,8 @@ const InvoiceEntry = ({ productsCatalog = [], onCreateInvoice, onRefresh, invoic
                 justifyContent: "space-between",
                 gap: "10px",
                 background: (message.startsWith("Saved") || message.includes("already saved")) ? "#d4edda" : "#fff2f4",
-                color: (message.startsWith("Saved") || message.includes("already saved")) ? "#155724" : "#c00026",
-                border: (message.startsWith("Saved") || message.includes("already saved")) ? "1px solid #c3e6cb" : "1px solid #f5c2c7"
+                color: (message.startsWith("Saved") || message.includes("already saved")) ? "#155724" : "#2563eb",
+                border: (message.startsWith("Saved") || message.includes("already saved")) ? "1px solid #c3e6cb" : "1px solid #bfdbfe"
               }}
             >
               <span>{message}</span>
@@ -995,9 +995,8 @@ const InvoiceEntry = ({ productsCatalog = [], onCreateInvoice, onRefresh, invoic
               <div className="company-details-line">Email: billing@apexretail.demo</div>
             </div>
           </div>
-          <div className="inv-title-row">
+          <div className="inv-title-row" style={{ justifyContent: "center" }}>
             <span className="inv-title-eng">TAX INVOICE</span>
-            <span className="inv-title-arabic">فاتورة ضريبية</span>
           </div>
           <div className="trn-row">
             <div className="trn-left">TRN: 100000000000001</div>
@@ -1047,12 +1046,12 @@ const InvoiceEntry = ({ productsCatalog = [], onCreateInvoice, onRefresh, invoic
           <table className="items-table">
             <thead>
               <tr className="items-header">
-                <th className="col-no"><div>الرقم</div><div>No.</div></th>
-                <th className="col-particulars"><div>التفاصيل</div><div>Particulars</div></th>
-                <th className="col-qty"><div>العدد</div><div>Qty.</div></th>
-                <th className="col-rate"><div>سعر الوحدة</div><div>Rate</div></th>
-                <th className="col-vat"><div>الضريبة</div><div>VAT(5%)</div></th>
-                <th className="col-total"><div>المبلغ الاجمالي</div><div>Total Amount</div></th>
+                <th className="col-no"><div>No.</div></th>
+                <th className="col-particulars"><div>Particulars</div></th>
+                <th className="col-qty"><div>Qty.</div></th>
+                <th className="col-rate"><div>Rate</div></th>
+                <th className="col-vat"><div>VAT (5%)</div></th>
+                <th className="col-total"><div>Total Amount</div></th>
               </tr>
             </thead>
             <tbody>
@@ -1122,7 +1121,7 @@ const InvoiceEntry = ({ productsCatalog = [], onCreateInvoice, onRefresh, invoic
                 <X size={20} />
               </button>
             </div>
-            <div className="modal-body" style={{ padding: "40px 24px", background: "#fff", textAlign: "center" }}>
+            <div className="modal-body" style={{ padding: "40px 24px", textAlign: "center" }}>
               <div style={{ background: "#e6f6ec", width: "70px", height: "70px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 18px" }}>
                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2a7d4f" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="20 6 9 17 4 12"></polyline>
@@ -1130,16 +1129,16 @@ const InvoiceEntry = ({ productsCatalog = [], onCreateInvoice, onRefresh, invoic
               </div>
               <h2 style={{ color: "#2a7d4f", marginBottom: "8px", fontSize: "22px", fontWeight: 700 }}>Saved Successfully!</h2>
               <p style={{ fontSize: "15px", color: "#555", marginBottom: "4px" }}>
-                Invoice: <strong style={{ color: "#c00026", fontSize: "18px" }}>{savedInvoice.invoiceNumber}</strong>
+                Invoice: <strong style={{ color: "#2563eb", fontSize: "18px" }}>{savedInvoice.invoiceNumber}</strong>
               </p>
               <p style={{ fontSize: "13px", color: "#999", marginBottom: 0 }}>Click Print Invoice to print the invoice.</p>
               {message && (
-                <div style={{ color: message.includes("not found") ? "#c00026" : "#2a7d4f", fontSize: 13, fontWeight: 600, marginTop: "12px" }}>
+                <div style={{ color: message.includes("not found") ? "#2563eb" : "#2a7d4f", fontSize: 13, fontWeight: 600, marginTop: "12px" }}>
                   {message}
                 </div>
               )}
             </div>
-            <div className="modal-footer-actions" style={{ justifyContent: "center", paddingBottom: "28px", borderTop: "none", background: "#fff", display: "flex", gap: "10px" }}>
+            <div className="modal-footer-actions" style={{ justifyContent: "center", paddingBottom: "28px", borderTop: "none", display: "flex", gap: "10px" }}>
               <button className="btn-secondary" onClick={resetForm} style={{ padding: "11px 20px" }}>
                 Dismiss
               </button>

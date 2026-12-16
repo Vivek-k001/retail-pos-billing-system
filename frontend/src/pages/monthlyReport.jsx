@@ -52,14 +52,14 @@ const MonthlyReport = ({ invoices = [] }) => {
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             <select value={month} onChange={(e) => setMonth(Number(e.target.value))}
               style={{
-                padding: "9px 12px", border: "1.5px solid #e8e0e2",
+                padding: "9px 12px", border: "1.5px solid #e2e8f0",
                 borderRadius: "8px", fontSize: 13, fontFamily: "DM Sans,sans-serif", outline: "none"
               }}>
               {MONTHS.map((m, i) => <option key={i} value={i}>{m}</option>)}
             </select>
             <select value={year} onChange={(e) => setYear(Number(e.target.value))}
               style={{
-                padding: "9px 12px", border: "1.5px solid #e8e0e2",
+                padding: "9px 12px", border: "1.5px solid #e2e8f0",
                 borderRadius: "8px", fontSize: 13, fontFamily: "DM Sans,sans-serif", outline: "none"
               }}>
               {[2023, 2024, 2025, 2026, 2027].map((y) => <option key={y} value={y}>{y}</option>)}
@@ -69,7 +69,7 @@ const MonthlyReport = ({ invoices = [] }) => {
 
         <div className="stats-grid" style={{ marginBottom: 16 }}>
           <div className="stat-card">
-            <div className="stat-icon" style={{ background: "#fff0f2", color: "#c00026" }}>#</div>
+            <div className="stat-icon" style={{ background: "#eff6ff", color: "#2563eb" }}>#</div>
             <div><div className="stat-value">{summary.invoices}</div><div className="stat-label">Total Invoices</div></div>
           </div>
           <div className="stat-card">
@@ -106,8 +106,9 @@ const MonthlyReport = ({ invoices = [] }) => {
                   return (
                     <React.Fragment key={week.week}>
                       <tr
+                        className={isExpanded ? "report-expanded-parent" : undefined}
                         onClick={() => hasDays && toggleWeek(week.week)}
-                        style={{ cursor: hasDays ? "pointer" : "default", background: isExpanded ? "#fff9fa" : undefined }}
+                        style={{ cursor: hasDays ? "pointer" : "default", background: isExpanded ? "#f8fafc" : undefined }}
                       >
                         <td style={{ fontWeight: 600 }}>
                           <div style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
@@ -127,9 +128,9 @@ const MonthlyReport = ({ invoices = [] }) => {
                                   width: 24,
                                   height: 24,
                                   borderRadius: 6,
-                                  border: "1px solid #eed7de",
-                                  background: isExpanded ? "#c00026" : "#fff5f7",
-                                  color: isExpanded ? "#fff" : "#c00026",
+                                  border: "1px solid #dbeafe",
+                                  background: isExpanded ? "#2563eb" : "#eff6ff",
+                                  color: isExpanded ? "#fff" : "#2563eb",
                                   cursor: "pointer",
                                   padding: 0,
                                   transition: "all 0.2s ease"
@@ -154,13 +155,14 @@ const MonthlyReport = ({ invoices = [] }) => {
                       {isExpanded && week.days.map((day) => (
                         <tr
                           key={day.dateKey}
+                          className="report-sub-row"
                           style={{
-                            background: "#fdf6f8",
+                            background: "#f8fafc",
                             fontSize: "13px",
                             color: "#444"
                           }}
                         >
-                          <td style={{ paddingLeft: 28, borderLeft: "3px solid #e6a8b5", fontWeight: 500 }}>
+                          <td style={{ paddingLeft: 28, borderLeft: "3px solid #93c5fd", fontWeight: 500 }}>
                             {day.label}
                           </td>
                           <td>
@@ -168,7 +170,7 @@ const MonthlyReport = ({ invoices = [] }) => {
                           </td>
                           <td>{day.total.toLocaleString()}</td>
                           <td>{day.vat.toFixed(2)}</td>
-                          <td style={{ fontWeight: 600, color: "#c00026" }}>{day.grand.toFixed(2)}</td>
+                          <td style={{ fontWeight: 600, color: "#2563eb" }}>{day.grand.toFixed(2)}</td>
                         </tr>
                       ))}
                     </React.Fragment>
@@ -181,7 +183,7 @@ const MonthlyReport = ({ invoices = [] }) => {
                     </td>
                   </tr>
                 )}
-                <tr style={{ background: "#fce4ec", fontWeight: 700 }}>
+                <tr className="table-total-row" style={{ background: "#dbeafe", fontWeight: 700 }}>
                   <td>Total</td>
                   <td>{summary.invoices}</td>
                   <td>{summary.total.toLocaleString()}</td>

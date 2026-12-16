@@ -41,9 +41,9 @@ const MONTH_FULL = [
 ];
 
 const COLORS = {
-  brand: "#c00026",
-  brandBg: "#fff1f2",
-  brandBorder: "#fecdd3",
+  brand: "#2563eb",
+  brandBg: "#eff6ff",
+  brandBorder: "#bfdbfe",
   dark: "#0f172a",
   slate800: "#1e293b",
   slate700: "#334155",

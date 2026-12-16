@@ -20,7 +20,7 @@
 .page-layout {
   display: flex;
   min-height: 100vh;
-  background: #f7f3f4;
+  background: #f8fafc;
   font-family: 'DM Sans', sans-serif;
 }
 
@@ -45,7 +45,7 @@
 .page-title {
   font-size: 20px;
   font-weight: 700;
-  color: #c00026;
+  color: #2563eb;
   margin-bottom: 2px;
 }
 
@@ -132,7 +132,7 @@
 .dashboard-container {
   display: flex;
   min-height: 100vh;
-  background: #f7f3f4;
+  background: #f8fafc;
   font-family: 'DM Sans', sans-serif;
 }
 
@@ -146,7 +146,7 @@
   width: 220px;
   min-height: 100vh;
   background: #fff;
-  border-right: 1px solid #f0dfe4;
+  border-right: 1px solid #dbeafe;
   padding: 24px 14px;
   display: flex;
   flex-direction: column;
@@ -165,12 +165,12 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #c00026;
+  color: #2563eb;
   font-weight: 700;
   font-size: 15px;
   margin-bottom: 20px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #f0dfe4;
+  border-bottom: 1px solid #dbeafe;
 }
 
 .sidebar-logo {
@@ -208,8 +208,8 @@
 
 .sidebar-menu button.active,
 .sidebar-menu button:hover {
-  background: #fce4ec;
-  color: #c00026;
+  background: #dbeafe;
+  color: #2563eb;
 }
 
 .sidebar-menu .logout-btn {
@@ -242,7 +242,7 @@
 .section-title {
   font-size: 20px;
   font-weight: 700;
-  color: #c00026;
+  color: #2563eb;
 }
 
 .print-top-btn {
@@ -298,7 +298,7 @@
 .form-group input,
 .form-group textarea {
   padding: 9px 10px;
-  border: 1.5px solid #e8e0e2;
+  border: 1.5px solid #e2e8f0;
   border-radius: 6px;
   font-family: 'DM Sans', sans-serif;
   font-size: 13px;
@@ -311,15 +311,15 @@
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: #edb9c7;
-  box-shadow: 0 0 0 3px rgba(237, 185, 199, 0.2);
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.2);
 }
 
 /* ── Products ── */
 .products-heading {
   font-size: 14px;
   font-weight: 700;
-  color: #c00026;
+  color: #2563eb;
   margin-bottom: 14px;
 }
 
@@ -338,12 +338,12 @@
 }
 
 .products-table th {
-  background: #fce4ec;
-  color: #c00026;
+  background: #dbeafe;
+  color: #2563eb;
   font-weight: 600;
   padding: 9px 10px;
   text-align: left;
-  border-bottom: 2px solid #edb9c7;
+  border-bottom: 2px solid #93c5fd;
   white-space: nowrap;
 }
 
@@ -355,7 +355,7 @@
 
 .products-table input {
   padding: 6px 8px;
-  border: 1.5px solid #e8e0e2;
+  border: 1.5px solid #e2e8f0;
   border-radius: 5px;
   font-size: 13px;
   font-family: 'DM Sans', sans-serif;
@@ -365,7 +365,7 @@
 }
 
 .products-table input:focus {
-  border-color: #edb9c7;
+  border-color: #93c5fd;
 }
 
 .row-num {
@@ -413,7 +413,7 @@
 
 .note-group textarea {
   padding: 8px 10px;
-  border: 1.5px solid #e8e0e2;
+  border: 1.5px solid #e2e8f0;
   border-radius: 6px;
   font-family: 'DM Sans', sans-serif;
   font-size: 13px;
@@ -424,7 +424,7 @@
 .totals-summary {
   width: 280px;
   flex-shrink: 0;
-  border: 1.5px solid #f0dfe4;
+  border: 1.5px solid #dbeafe;
   border-radius: 8px;
   overflow: hidden;
 }
@@ -435,7 +435,7 @@
   align-items: center;
   padding: 9px 14px;
   font-size: 13px;
-  border-bottom: 1px solid #f0dfe4;
+  border-bottom: 1px solid #dbeafe;
 }
 
 .total-line:last-child {
@@ -443,7 +443,7 @@
 }
 
 .total-line.pink {
-  background: #fce4ec;
+  background: #dbeafe;
 }
 
 .total-line.bold {
@@ -454,7 +454,7 @@
 .discount-input {
   width: 90px;
   padding: 4px 8px;
-  border: 1.5px solid #e8e0e2;
+  border: 1.5px solid #e2e8f0;
   border-radius: 5px;
   font-size: 13px;
   text-align: right;
@@ -490,7 +490,7 @@
 .payment-check-group input[type="radio"] {
   width: 16px;
   height: 16px;
-  accent-color: #c00026;
+  accent-color: #2563eb;
   cursor: pointer;
 }
 
@@ -502,7 +502,7 @@
 
 /* ── Buttons ── */
 .btn-primary {
-  background: #c00026;
+  background: #2563eb;
   color: #fff;
   border: none;
   padding: 10px 20px;
@@ -520,12 +520,12 @@
 }
 
 .btn-primary:hover {
-  background: #a80020;
+  background: #1e40af;
 }
 
 .btn-secondary {
-  background: #fce4ec;
-  color: #c00026;
+  background: #dbeafe;
+  color: #2563eb;
   border: none;
   padding: 10px 20px;
   border-radius: 7px;
@@ -542,7 +542,7 @@
 }
 
 .btn-secondary:hover {
-  background: #f8ccd9;
+  background: #bfdbfe;
 }
 
 .btn-danger {
@@ -566,7 +566,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  color: #c00026;
+  color: #2563eb;
   padding: 6px;
   border-radius: 8px;
   display: flex;
@@ -576,7 +576,7 @@
 }
 
 .hamburger-btn:hover {
-  background: #fce4ec;
+  background: #dbeafe;
 }
 
 /* ══════════════════════════════════════════════
@@ -765,14 +765,14 @@
 .inv-title-arabic {
   font-size: 13pt;
   font-weight: 700;
-  color: #c00026;
+  color: #2563eb;
   direction: rtl;
 }
 
 .inv-title-eng {
   font-size: 13pt;
   font-weight: 900;
-  color: #c00026;
+  color: #2563eb;
   letter-spacing: 1px;
 }
 
@@ -792,7 +792,7 @@
   display: flex;
   align-items: center;
   flex: 1;
-  background-color: #fce4ec !important;
+  background-color: #dbeafe !important;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -802,7 +802,7 @@
   align-items: stretch;
   justify-content: flex-start;
   gap: 3mm;
-  background-color: #fce4ec !important;
+  background-color: #dbeafe !important;
   padding: 0 0 0 3mm;
   border-left: 1px solid #aaa;
   -webkit-print-color-adjust: exact;
@@ -874,7 +874,7 @@
 }
 
 .items-header {
-  background-color: #f8c8d8 !important;
+  background-color: #bfdbfe !important;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -924,13 +924,13 @@
 }
 
 .items-table tbody td.col-total {
-  background-color: #fce4ec !important;
+  background-color: #dbeafe !important;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 
 .row-pink {
-  background-color: #fce4ec !important;
+  background-color: #dbeafe !important;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -968,7 +968,7 @@
 }
 
 .footer-pink {
-  background-color: #fce4ec !important;
+  background-color: #dbeafe !important;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -1033,7 +1033,7 @@
     justify-content: space-between;
     padding: 12px 16px;
     background: #fff;
-    border-bottom: 1px solid #f0dfe4;
+    border-bottom: 1px solid #dbeafe;
     position: sticky;
     top: 0;
     z-index: 200;
@@ -1044,7 +1044,7 @@
     display: flex;
     align-items: center;
     gap: 9px;
-    color: #c00026;
+    color: #2563eb;
     font-weight: 700;
     font-size: 14px;
     font-family: 'DM Sans', sans-serif;
@@ -1093,8 +1093,8 @@
   }
 
   .sidebar-close-btn:hover {
-    color: #c00026;
-    background: #fce4ec;
+    color: #2563eb;
+    background: #dbeafe;
   }
 
   /* Overlay */
@@ -1257,8 +1257,8 @@
 }
 
 .suggestions-dropdown li:hover {
-  background: #fce4ec;
-  color: #c00026;
+  background: #dbeafe;
+  color: #2563eb;
   font-weight: 500;
 }
 
@@ -1335,9 +1335,9 @@
 }
 
 .pagination-btn:hover:not(:disabled) {
-  background: #fdf0f2;
-  border-color: #c00026;
-  color: #c00026;
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #2563eb;
 }
 
 .pagination-btn:disabled {

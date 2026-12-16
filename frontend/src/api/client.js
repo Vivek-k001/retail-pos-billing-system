@@ -76,7 +76,25 @@ export const createApi = (session) => {
     getPdfHistory: () => request("/invoices/pdfs"),
     getPdfPath: (invoiceNumber) => request(`/invoices/pdf-path/${encodeURIComponent(invoiceNumber)}`),
     getExcelBackupStatus: () => request("/backup/excel-status"),
+    getSettings: () => request("/backup/settings"),
     updateSettings: (payload) => request("/backup/settings", { method: "PUT", body: JSON.stringify(payload) }),
+    changePassword: (payload) => request("/auth/change-password", { method: "PUT", body: JSON.stringify(payload) }),
+    restoreLocalBackup: async (file) => {
+      const formData = new FormData();
+      formData.append("file", file);
+      const response = await fetch(`${API_URL}/backup/local/restore`, {
+        method: "POST",
+        headers: {
+          ...(session?.token ? { Authorization: `Bearer ${session.token}` } : {})
+        },
+        body: formData
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(payload.message || "Database restore failed");
+      }
+      return payload;
+    },
     checkInternetConnection: () => request("/health/internet")
   };
 };

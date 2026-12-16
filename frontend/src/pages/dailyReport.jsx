@@ -24,14 +24,14 @@ const DailyReport = ({ invoices = [] }) => {
           </div>
           <input type="date" value={selectedDate}
             onChange={(e) => setSelectedDate(e.target.value)}
-            style={{ padding: "9px 14px", border: "1.5px solid #e8e0e2",
+            style={{ padding: "9px 14px", border: "1.5px solid #e2e8f0",
               borderRadius: "8px", fontSize: 13, fontFamily: "DM Sans,sans-serif",
               outline: "none" }} />
         </div>
 
         <div className="stats-grid" style={{ marginBottom: 16 }}>
           <div className="stat-card">
-            <div className="stat-icon" style={{ background: "#fff0f2", color: "#c00026" }}>#</div>
+            <div className="stat-icon" style={{ background: "#eff6ff", color: "#2563eb" }}>#</div>
             <div><div className="stat-value">{summary.invoices}</div><div className="stat-label">Invoices</div></div>
           </div>
           <div className="stat-card">
@@ -57,8 +57,8 @@ const DailyReport = ({ invoices = [] }) => {
                 {dailyInvoices.map((invoice) => {
                   const isVoid = invoice.status === "Voided";
                   return (
-                    <tr key={invoice.id} style={isVoid ? { opacity: 0.55, textDecoration: "line-through", background: "#fafafa" } : undefined}>
-                      <td style={{ fontWeight: 600, color: isVoid ? "#888" : "#c00026" }}>
+                    <tr key={invoice.id} className={isVoid ? "void-row" : undefined} style={isVoid ? { opacity: 0.55, textDecoration: "line-through", background: "#fafafa" } : undefined}>
+                      <td style={{ fontWeight: 600, color: isVoid ? "#888" : "#2563eb" }}>
                         {invoice.invNo}{isVoid ? " (VOID)" : ""}
                       </td>
                       <td>{invoice.customer}</td>

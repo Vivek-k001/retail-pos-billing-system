@@ -1,4 +1,4 @@
-const { signToken, verifyPassword } = require("../utils/auth");
+const { signToken, verifyPassword, hashPassword } = require("../utils/auth");
 const { db } = require("../config/db");
 
 exports.register = async (req, res) => {
@@ -42,6 +42,32 @@ exports.login = async (req, res) => {
         role: user.role
       }
     });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+exports.changePassword = async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ message: "Current and new password are required" });
+    }
+
+    if (String(newPassword).length < 6) {
+      return res.status(400).json({ message: "New password must be at least 6 characters" });
+    }
+
+    const user = db.prepare("SELECT * FROM users WHERE id = ?").get(req.user.id);
+    if (!user || !verifyPassword(currentPassword, user.password)) {
+      return res.status(401).json({ message: "Current password is incorrect" });
+    }
+
+    db.prepare("UPDATE users SET password = ?, updatedAt = CURRENT_TIMESTAMP WHERE id = ?")
+      .run(hashPassword(newPassword), user.id);
+
+    res.json({ message: "Admin password updated successfully." });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

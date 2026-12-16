@@ -116,8 +116,8 @@ const InvoicesHistory = ({ invoices = [], onRefresh, api }) => {
 
         {message && !selectedInvoice && (
           <div style={{
-            background: message.includes("success") ? "#c3e6cb" : "#fdf0f2",
-            color: message.includes("success") ? "#155724" : "#c00026",
+            background: message.includes("success") ? "#c3e6cb" : "#eff6ff",
+            color: message.includes("success") ? "#155724" : "#2563eb",
             padding: "12px 16px",
             borderRadius: "8px",
             fontWeight: "600",
@@ -229,7 +229,7 @@ const InvoicesHistory = ({ invoices = [], onRefresh, api }) => {
               <tbody>
                 {paginatedInvoices.map((invoice) => (
                   <tr key={invoice.id} style={{ opacity: invoice.status === "Voided" ? 0.6 : 1 }}>
-                    <td style={{ fontWeight: 600, color: "#c00026" }}>{invoice.invoiceNumber}</td>
+                    <td style={{ fontWeight: 600, color: "#2563eb" }}>{invoice.invoiceNumber}</td>
                     <td>{invoice.date ? new Date(invoice.date).toLocaleDateString("en-AE") : "—"}</td>
                     <td>
                       <div style={{ fontWeight: 600 }}>{invoice.customer?.name || "Cash Customer"}</div>
@@ -333,12 +333,12 @@ const InvoicesHistory = ({ invoices = [], onRefresh, api }) => {
             <div className="modal-body">
               {message && (
                 <div style={{
-                  color: message.includes("success") ? "#2a7d4f" : "#c00026",
+                  color: message.includes("success") ? "#2a7d4f" : "#2563eb",
                   fontSize: 13,
                   fontWeight: 600,
                   marginBottom: "15px",
                   padding: "8px 12px",
-                  background: message.includes("success") ? "#c3e6cb" : "#fdf0f2",
+                  background: message.includes("success") ? "#c3e6cb" : "#eff6ff",
                   borderRadius: "6px"
                 }}>
                   {message}
@@ -355,10 +355,10 @@ const InvoicesHistory = ({ invoices = [], onRefresh, api }) => {
                     top: "40%",
                     left: "50%",
                     transform: "translate(-50%, -50%) rotate(-30deg)",
-                    color: "rgba(192, 0, 38, 0.15)",
+                    color: "rgba(37, 99, 235, 0.15)",
                     fontSize: "80px",
                     fontWeight: "900",
-                    border: "12px solid rgba(192, 0, 38, 0.15)",
+                    border: "12px solid rgba(37, 99, 235, 0.15)",
                     padding: "10px 40px",
                     borderRadius: "20px",
                     letterSpacing: "8px",
@@ -382,9 +382,8 @@ const InvoicesHistory = ({ invoices = [], onRefresh, api }) => {
                       <div className="company-details-line">Email: billing@apexretail.demo</div>
                     </div>
                   </div>
-                  <div className="inv-title-row">
+                  <div className="inv-title-row" style={{ justifyContent: "center" }}>
                     <span className="inv-title-eng">TAX INVOICE</span>
-                    <span className="inv-title-arabic">فاتورة ضريبية</span>
                   </div>
                   <div className="trn-row">
                     <div className="trn-left">TRN: 100000000000001</div>
@@ -434,12 +433,12 @@ const InvoicesHistory = ({ invoices = [], onRefresh, api }) => {
                   <table className="items-table">
                     <thead>
                       <tr className="items-header">
-                        <th className="col-no"><div>الرقم</div><div>No.</div></th>
-                        <th className="col-particulars"><div>التفاصيل</div><div>Particulars</div></th>
-                        <th className="col-qty"><div>العدد</div><div>Qty.</div></th>
-                        <th className="col-rate"><div>سعر الوحدة</div><div>Rate</div></th>
-                        <th className="col-vat"><div>الضريبة</div><div>VAT</div></th>
-                        <th className="col-total"><div>المبلغ الاجمالي</div><div>Total Amount</div></th>
+                        <th className="col-no"><div>No.</div></th>
+                        <th className="col-particulars"><div>Particulars</div></th>
+                        <th className="col-qty"><div>Qty.</div></th>
+                        <th className="col-rate"><div>Rate</div></th>
+                        <th className="col-vat"><div>VAT</div></th>
+                        <th className="col-total"><div>Total Amount</div></th>
                       </tr>
                     </thead>
                     <tbody>
@@ -530,7 +529,7 @@ const InvoicesHistory = ({ invoices = [], onRefresh, api }) => {
         <div className="modal-overlay" style={{ zIndex: 9999, alignItems: "center" }}>
           <div className="modal-content-wrapper" style={{ padding: "30px", maxWidth: "420px", textAlign: "center" }}>
             <div style={{ display: "flex", justifyContent: "center", marginBottom: "16px" }}>
-              <ShieldAlert size={48} color="#c00026" />
+              <ShieldAlert size={48} color="#2563eb" />
             </div>
             <h3 style={{ margin: "0 0 12px", color: "#1a1a2e", fontSize: "20px" }}>Void Invoice?</h3>
             <p style={{ margin: "0 0 24px", color: "#666", lineHeight: "1.5" }}>

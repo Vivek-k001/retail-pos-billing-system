@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, AlertCircle } from "lucide-react";
 import Sidebar from "../components/sidebar";
 import { groupInvoicesByWeek, getTodayKey, isActiveInvoice, normalizeInvoice, summarizeInvoices, toDateKey, toMonthKey } from "../utils/reports";
 import "./dashboard.css";
@@ -12,7 +12,7 @@ const DonutChart = ({ segments, size = 180, stroke = 32, children }) => {
 
   return (
     <svg width={size} height={size} style={{ transform: "rotate(-90deg)", display: "block" }}>
-      <circle cx={center} cy={center} r={radius} fill="none" stroke="#f0dfe4" strokeWidth={stroke} />
+      <circle cx={center} cy={center} r={radius} fill="none" stroke="#dbeafe" strokeWidth={stroke} />
       {segments.map((segment, index) => {
         const dash = (segment.pct / 100) * circumference;
         const offset = segments
@@ -62,7 +62,7 @@ const formatCompactAed = (value) => {
   return num.toFixed(0);
 };
 
-const BarChart = ({ data, color = "#c00026" }) => {
+const BarChart = ({ data, color = "#2563eb" }) => {
   const [hoveredIdx, setHoveredIdx] = useState(null);
   const max = Math.max(...data.map((entry) => entry.value), 1);
 
@@ -104,8 +104,8 @@ const BarChart = ({ data, color = "#c00026" }) => {
                     height: `${pct}%`,
                     background: entry.value > 0
                       ? (entry.isCurrent
-                        ? `linear-gradient(180deg, #e01a42 0%, ${color} 100%)`
-                        : "linear-gradient(180deg, #e76883 0%, #c93252 100%)")
+                        ? `linear-gradient(180deg, #3b82f6 0%, ${color} 100%)`
+                        : "linear-gradient(180deg, #60a5fa 0%, #2563eb 100%)")
                       : "transparent",
                   }}
                 />
@@ -195,7 +195,7 @@ const BackupStatusWidget = ({ api }) => {
 
   let stateColor = "white"; // "OneDrive Not Configured"
   let stateText = "OneDrive Not Configured";
-  let icon = "⚪";
+  let icon = <AlertCircle size={17} color="#dc2626" strokeWidth={2.5} style={{ display: "block" }} />;
 
   if (status.configured) {
     if (!status.lastBackup) {
@@ -280,7 +280,7 @@ const BackupStatusWidget = ({ api }) => {
       </div>
 
       {showConfig && (
-        <div style={{
+        <div className="onedrive-popover" style={{
           position: "absolute", top: "100%", right: 0, marginTop: "8px",
           background: "white", padding: "12px", borderRadius: "8px",
           boxShadow: "0 4px 12px rgba(0,0,0,0.15)", zIndex: 10,
@@ -323,7 +323,7 @@ const BackupStatusWidget = ({ api }) => {
               style={{
                 padding: "4px 12px",
                 fontSize: "12px",
-                background: saveState === "success" ? "#2a7d4f" : "#c00026",
+                background: saveState === "success" ? "#2a7d4f" : "#2563eb",
                 color: "white",
                 border: "none",
                 borderRadius: "4px",
@@ -477,8 +477,8 @@ const Dashboard = ({ products = [], invoices = [], api }) => {
 
   // Payment split across all 4 supported payment methods
   const paymentMeta = [
-    { key: "Cash",          color: "#c00026" },
-    { key: "Cheque",        color: "#e07090" },
+    { key: "Cash",          color: "#2563eb" },
+    { key: "Cheque",        color: "#60a5fa" },
     { key: "Card",          color: "#3a5fd9" },
     { key: "Bank Transfer", color: "#2a7d4f" },
   ];
@@ -570,7 +570,7 @@ const Dashboard = ({ products = [], invoices = [], api }) => {
     }
     return Math.round((week.grand / monthlySummary.grand) * 100);
   });
-  const weekColors = ["#c00026", "#e07090", "#edb9c7", "#f5d5df", "#f9e8ee"];
+  const weekColors = ["#2563eb", "#60a5fa", "#93c5fd", "#dbeafe", "#f9e8ee"];
 
   return (
     <div className="page-layout">
@@ -593,7 +593,7 @@ const Dashboard = ({ products = [], invoices = [], api }) => {
 
         <div className="da-stats-row">
           <div className="da-stat-card">
-            <div className="da-stat-icon" style={{ background: "#fff0f2", color: "#c00026" }}>AED</div>
+            <div className="da-stat-icon" style={{ background: "#eff6ff", color: "#2563eb" }}>AED</div>
             <div>
               <div className="da-stat-value">AED {daySummary.grand.toFixed(2)}</div>
               <div className="da-stat-label">Today's Revenue</div>
@@ -637,7 +637,7 @@ const Dashboard = ({ products = [], invoices = [], api }) => {
                   .filter((pm) => pm.exactPct > 0)
                   .map((pm) => ({ pct: pm.exactPct, color: pm.color }))}
               >
-                <div style={{ fontWeight: 700, fontSize: 22, color: "#c00026", lineHeight: 1 }}>{activeTodayInvoices.length}</div>
+                <div style={{ fontWeight: 700, fontSize: 22, color: "#2563eb", lineHeight: 1 }}>{activeTodayInvoices.length}</div>
                 <div style={{ fontSize: 11, color: "#999", marginTop: 2 }}>Invoices</div>
               </DonutChart>
 
@@ -677,7 +677,7 @@ const Dashboard = ({ products = [], invoices = [], api }) => {
                   color: weekColors[index] || "#f9e8ee"
                 }))}
               >
-                <div style={{ fontWeight: 700, fontSize: 20, color: "#c00026", lineHeight: 1 }}>
+                <div style={{ fontWeight: 700, fontSize: 20, color: "#2563eb", lineHeight: 1 }}>
                   {monthlySummary.invoices}
                 </div>
                 <div style={{ fontSize: 11, color: "#999", marginTop: 2 }}>Total Inv.</div>
@@ -734,7 +734,7 @@ const Dashboard = ({ products = [], invoices = [], api }) => {
             </div>
             <BarChart
               data={revenueBarMode === "monthly" ? last6MonthsData : weeklyBarsData}
-              color="#c00026"
+              color="#2563eb"
             />
             <div className="da-bar-total">
               {revenueBarMode === "monthly" ? (
@@ -774,8 +774,8 @@ const Dashboard = ({ products = [], invoices = [], api }) => {
                 {todayInvoices.map((invoice) => {
                   const isVoid = invoice.status === "Voided";
                   return (
-                    <tr key={invoice.id} style={isVoid ? { opacity: 0.55, textDecoration: "line-through", background: "#fafafa" } : undefined}>
-                      <td style={{ fontWeight: 600, color: isVoid ? "#888" : "#c00026" }}>
+                    <tr key={invoice.id} className={isVoid ? "void-row" : undefined} style={isVoid ? { opacity: 0.55, textDecoration: "line-through", background: "#fafafa" } : undefined}>
+                      <td style={{ fontWeight: 600, color: isVoid ? "#888" : "#2563eb" }}>
                         {invoice.invNo}{isVoid ? " (VOID)" : ""}
                       </td>
                       <td>{invoice.customer}</td>
@@ -805,7 +805,7 @@ const Dashboard = ({ products = [], invoices = [], api }) => {
                 )}
               </tbody>
               <tfoot>
-                <tr style={{ background: "#fce4ec", fontWeight: 700 }}>
+                <tr className="table-total-row" style={{ background: "#dbeafe", fontWeight: 700 }}>
                   <td colSpan={2}>Total</td>
                   <td style={{ textAlign: "center" }}>{daySummary.items}</td>
                   <td>AED {daySummary.total.toFixed(2)}</td>

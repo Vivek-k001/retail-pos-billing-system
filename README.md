@@ -9,7 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Windows%20(.exe)%20%7C%20macOS%20(.dmg%20%2F%20.zip)%20%7C%20Linux%20(.AppImage%20%2F%20.deb)-2563eb?style=for-the-badge" alt="Supported Platforms: Windows, macOS, and Linux" />
+  <a href="https://github.com/Vivek-k001/retail-pos-billing-system/releases/latest">
+    <img src="https://img.shields.io/badge/Download-Retail%20POS%20Releases-2563eb?style=for-the-badge" alt="Download Retail POS Releases" />
+  </a>
 </p>
 
 ---
@@ -22,10 +24,10 @@
 
 ---
 
-## Supported Platforms
+## Supported Platforms & Downloads
 
-- **Windows** — Native desktop installer (`.exe` via NSIS)
-- **macOS** — Native Apple disk image & archive (`.dmg` / `.zip`)
-- **Linux** — Portable `.AppImage` & Debian/Ubuntu `.deb` package
+Download the latest **Retail POS** desktop installer directly from [GitHub Releases](https://github.com/Vivek-k001/retail-pos-billing-system/releases/latest):
 
-> Automated Windows, macOS, and Linux builds are generated via GitHub Actions on every push to `main` and available under the repository's **Actions** tab.
+- **Windows** — [Download `Retail-POS-Windows-Setup.exe`](https://github.com/Vivek-k001/retail-pos-billing-system/releases/latest/download/Retail-POS-Windows-Setup.exe)
+- **macOS** — [Download `Retail-POS-macOS.dmg`](https://github.com/Vivek-k001/retail-pos-billing-system/releases/latest/download/Retail-POS-macOS.dmg) | [Download `Retail-POS-macOS.zip`](https://github.com/Vivek-k001/retail-pos-billing-system/releases/latest/download/Retail-POS-macOS.zip)
+- **Linux** — [Download `Retail-POS-Linux.AppImage`](https://github.com/Vivek-k001/retail-pos-billing-system/releases/latest/download/Retail-POS-Linux.AppImage) | [Download `Retail-POS-Linux.deb`](https://github.com/Vivek-k001/retail-pos-billing-system/releases/latest/download/Retail-POS-Linux.deb)

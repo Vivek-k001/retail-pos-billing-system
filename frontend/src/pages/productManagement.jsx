@@ -341,7 +341,7 @@ const ProductManagement = ({ onRefresh }) => {
       <div className="stock-indicator-wrapper">
         <div className="stock-count-text">
           <span className="current-stock">{displayText}</span>
-          <span className="stock-status-label" style={{ color: s <= 0 ? "#c00026" : undefined }}>{statusId}</span>
+          <span className="stock-status-label" style={{ color: s <= 0 ? "#2563eb" : undefined }}>{statusId}</span>
         </div>
         <div className="stock-bar-bg">
           <div className={`stock-bar-fill ${colorClass}`} style={{ width: `${percentage}%` }}></div>
@@ -392,7 +392,7 @@ const ProductManagement = ({ onRefresh }) => {
         {/* 4 KPI Boxes */}
         <div className="kpi-grid">
           <div className="kpi-card">
-            <div className="kpi-icon-wrapper" style={{ background: "#fef0f4", color: "#c00026" }}>
+            <div className="kpi-icon-wrapper" style={{ background: "#fef0f4", color: "#2563eb" }}>
               <Package size={22} />
             </div>
             <div className="kpi-info">

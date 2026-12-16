@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { FileText, BarChart2, BarChart3, LayoutDashboard, LogOut, Menu, X, Package, History } from "lucide-react";
+import { FileText, BarChart2, BarChart3, LayoutDashboard, LogOut, Menu, X, Package, History, Settings } from "lucide-react";
 import "./sidebar.css";
 
 const Sidebar = () => {
@@ -8,14 +8,46 @@ const Sidebar = () => {
   const location  = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [time, setTime] = useState(new Date());
-  const [is24Hour, setIs24Hour] = useState(false);
+  const [is24Hour, setIs24Hour] = useState(() => localStorage.getItem("pos-clock-24h") === "true");
+  const [shopName, setShopName] = useState(
+    () => localStorage.getItem("pos-shop-name") || "Apex Retail & Supplies LLC"
+  );
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   // "cancel" = left button focused, "logout" = right button focused
   const [modalFocus, setModalFocus] = useState("cancel");
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000);
-    return () => clearInterval(timer);
+    const syncPrefs = () => {
+      setIs24Hour(localStorage.getItem("pos-clock-24h") === "true");
+      setShopName(localStorage.getItem("pos-shop-name") || "Apex Retail & Supplies LLC");
+    };
+    window.addEventListener("pos-settings-updated", syncPrefs);
+
+    // Fetch current shop name from backend settings on mount if logged in
+    try {
+      const raw = sessionStorage.getItem("pos-session");
+      const token = raw ? JSON.parse(raw)?.token : null;
+      if (token) {
+        const apiUrl = import.meta.env.VITE_API_URL || "/api";
+        fetch(`${apiUrl}/backup/settings`, {
+          headers: { Authorization: `Bearer ${token}` }
+        })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (data?.companyName) {
+              localStorage.setItem("pos-shop-name", data.companyName);
+              setShopName(data.companyName);
+            }
+          })
+          .catch(() => {});
+      }
+    } catch (_) {}
+
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("pos-settings-updated", syncPrefs);
+    };
   }, []);
 
   // Keyboard navigation for the logout modal
@@ -77,6 +109,7 @@ const Sidebar = () => {
     { label: "Invoice History", icon: <History size={17}/>,         path: "/invoices"       },
     { label: "Daily Report",    icon: <BarChart2 size={17}/>,       path: "/daily-report"   },
     { label: "Monthly Report",  icon: <BarChart3 size={17}/>,       path: "/monthly-report" },
+    { label: "Settings",        icon: <Settings size={17}/>,        path: "/settings"       },
   ];
 
   const handleNav = (path) => {
@@ -112,7 +145,7 @@ const Sidebar = () => {
           <img src="/logo.png" alt="logo" className="sb-logo" />
           <div className="sb-brand-text">
             <span className="sb-brand-name">RETAIL POS</span>
-            <span className="sb-brand-sub">Point of Sale</span>
+            <span className="sb-brand-sub">{shopName}</span>
           </div>
         </div>
 

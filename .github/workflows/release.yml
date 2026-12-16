@@ -1,0 +1,254 @@
+name: Build & Publish Retail POS Releases
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: |
+          npm install
+          npm run install:all
+      - name: Build frontend
+        run: npm run build
+      - name: Run Windows backend smoke test
+        shell: pwsh
+        env:
+          PORT: "5055"
+          SQLITE_DB_PATH: "${{ runner.temp }}\\pos-smoke\\pos.db"
+          EXCEL_BACKUP_DIR: "${{ runner.temp }}\\pos-smoke-backups"
+        run: |
+          node -e '
+            const { spawn } = require("child_process");
+            const fs = require("fs");
+            const path = require("path");
+            const proc = spawn("node", ["backend/server.js"], { env: process.env, stdio: "inherit" });
+            async function waitHealth() {
+              for (let i = 0; i < 40; i++) {
+                try { const res = await fetch("http://127.0.0.1:5055/api/health"); if (res.ok) return; } catch (_) {}
+                await new Promise((r) => setTimeout(r, 250));
+              }
+              throw new Error("Health check timed out");
+            }
+            (async () => {
+              try {
+                await waitHealth();
+                const loginRes = await fetch("http://127.0.0.1:5055/api/auth/login", {
+                  method: "POST", headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ email: "admin@pos.com", password: "admin123" })
+                });
+                if (!loginRes.ok) throw new Error("Login failed");
+                const { token } = await loginRes.json();
+                const prodRes = await fetch("http://127.0.0.1:5055/api/products", {
+                  method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+                  body: JSON.stringify({ name: "Smoke Printer", sku: "SMK-01", category: "Hardware", price: 100, stock: 5, maxStock: 10, vat: 5 })
+                });
+                if (!prodRes.ok) throw new Error("Product failed");
+                const product = await prodRes.json();
+                const invRes = await fetch("http://127.0.0.1:5055/api/invoices", {
+                  method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+                  body: JSON.stringify({ customer: { name: "Demo Customer", contact: "+971 50 000 0000" }, paymentMethod: "Cash", items: [{ productId: product.id, qty: 1 }] })
+                });
+                if (!invRes.ok) throw new Error("Invoice failed");
+                await new Promise((r) => setTimeout(r, 1500));
+                const year = new Date().getFullYear();
+                const backupDir = path.join(process.env.EXCEL_BACKUP_DIR, "customer-details");
+                if (!fs.existsSync(path.join(backupDir, `customers-${year}.xlsx`))) throw new Error("Missing Excel");
+                if (!fs.existsSync(path.join(backupDir, `customers-${year}.pdf`))) throw new Error("Missing PDF");
+              } finally { proc.kill(); }
+            })().catch((err) => { console.error(err); proc.kill(); process.exit(1); });
+          '
+      - name: Package Windows EXE
+        run: |
+          npx --yes @electron/rebuild -v 42.4.1 -m backend
+          npx electron-builder --win --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: dist-electron/Retail-POS-Windows-Setup.exe
+
+  build-mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: |
+          npm install
+          npm run install:all
+      - name: Build frontend
+        run: npm run build
+      - name: Run macOS backend smoke test
+        env:
+          PORT: "5055"
+          SQLITE_DB_PATH: "${{ runner.temp }}/pos-smoke/pos.db"
+          EXCEL_BACKUP_DIR: "${{ runner.temp }}/pos-smoke-backups"
+        run: |
+          node -e '
+            const { spawn } = require("child_process");
+            const fs = require("fs");
+            const path = require("path");
+            const proc = spawn("node", ["backend/server.js"], { env: process.env, stdio: "inherit" });
+            async function waitHealth() {
+              for (let i = 0; i < 40; i++) {
+                try { const res = await fetch("http://127.0.0.1:5055/api/health"); if (res.ok) return; } catch (_) {}
+                await new Promise((r) => setTimeout(r, 250));
+              }
+              throw new Error("Health check timed out");
+            }
+            (async () => {
+              try {
+                await waitHealth();
+                const loginRes = await fetch("http://127.0.0.1:5055/api/auth/login", {
+                  method: "POST", headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ email: "admin@pos.com", password: "admin123" })
+                });
+                if (!loginRes.ok) throw new Error("Login failed");
+                const { token } = await loginRes.json();
+                const prodRes = await fetch("http://127.0.0.1:5055/api/products", {
+                  method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+                  body: JSON.stringify({ name: "Smoke Printer", sku: "SMK-01", category: "Hardware", price: 100, stock: 5, maxStock: 10, vat: 5 })
+                });
+                if (!prodRes.ok) throw new Error("Product failed");
+                const product = await prodRes.json();
+                const invRes = await fetch("http://127.0.0.1:5055/api/invoices", {
+                  method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+                  body: JSON.stringify({ customer: { name: "Demo Customer", contact: "+971 50 000 0000" }, paymentMethod: "Cash", items: [{ productId: product.id, qty: 1 }] })
+                });
+                if (!invRes.ok) throw new Error("Invoice failed");
+                await new Promise((r) => setTimeout(r, 1500));
+                const year = new Date().getFullYear();
+                const backupDir = path.join(process.env.EXCEL_BACKUP_DIR, "customer-details");
+                if (!fs.existsSync(path.join(backupDir, `customers-${year}.xlsx`))) throw new Error("Missing Excel");
+                if (!fs.existsSync(path.join(backupDir, `customers-${year}.pdf`))) throw new Error("Missing PDF");
+              } finally { proc.kill(); }
+            })().catch((err) => { console.error(err); proc.kill(); process.exit(1); });
+          '
+      - name: Package macOS DMG & ZIP
+        run: |
+          npx --yes @electron/rebuild -v 42.4.1 -m backend
+          npx electron-builder --mac --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-mac
+          path: |
+            dist-electron/Retail-POS-macOS.dmg
+            dist-electron/Retail-POS-macOS.zip
+
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: |
+          npm install
+          npm run install:all
+      - name: Build frontend
+        run: npm run build
+      - name: Run Linux backend smoke test
+        env:
+          PORT: "5055"
+          SQLITE_DB_PATH: "${{ runner.temp }}/pos-smoke/pos.db"
+          EXCEL_BACKUP_DIR: "${{ runner.temp }}/pos-smoke-backups"
+        run: |
+          node -e '
+            const { spawn } = require("child_process");
+            const fs = require("fs");
+            const path = require("path");
+            const proc = spawn("node", ["backend/server.js"], { env: process.env, stdio: "inherit" });
+            async function waitHealth() {
+              for (let i = 0; i < 40; i++) {
+                try { const res = await fetch("http://127.0.0.1:5055/api/health"); if (res.ok) return; } catch (_) {}
+                await new Promise((r) => setTimeout(r, 250));
+              }
+              throw new Error("Health check timed out");
+            }
+            (async () => {
+              try {
+                await waitHealth();
+                const loginRes = await fetch("http://127.0.0.1:5055/api/auth/login", {
+                  method: "POST", headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ email: "admin@pos.com", password: "admin123" })
+                });
+                if (!loginRes.ok) throw new Error("Login failed");
+                const { token } = await loginRes.json();
+                const prodRes = await fetch("http://127.0.0.1:5055/api/products", {
+                  method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+                  body: JSON.stringify({ name: "Smoke Printer", sku: "SMK-01", category: "Hardware", price: 100, stock: 5, maxStock: 10, vat: 5 })
+                });
+                if (!prodRes.ok) throw new Error("Product failed");
+                const product = await prodRes.json();
+                const invRes = await fetch("http://127.0.0.1:5055/api/invoices", {
+                  method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+                  body: JSON.stringify({ customer: { name: "Demo Customer", contact: "+971 50 000 0000" }, paymentMethod: "Cash", items: [{ productId: product.id, qty: 1 }] })
+                });
+                if (!invRes.ok) throw new Error("Invoice failed");
+                await new Promise((r) => setTimeout(r, 1500));
+                const year = new Date().getFullYear();
+                const backupDir = path.join(process.env.EXCEL_BACKUP_DIR, "customer-details");
+                if (!fs.existsSync(path.join(backupDir, `customers-${year}.xlsx`))) throw new Error("Missing Excel");
+                if (!fs.existsSync(path.join(backupDir, `customers-${year}.pdf`))) throw new Error("Missing PDF");
+              } finally { proc.kill(); }
+            })().catch((err) => { console.error(err); proc.kill(); process.exit(1); });
+          '
+      - name: Package Linux AppImage & DEB
+        run: |
+          npx --yes @electron/rebuild -v 42.4.1 -m backend
+          npx electron-builder --linux --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-linux
+          path: |
+            dist-electron/Retail-POS-Linux.AppImage
+            dist-electron/Retail-POS-Linux.deb
+
+  publish-release:
+    needs: [build-windows, build-mac, build-linux]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Windows artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: release-windows
+          path: release-assets
+      - name: Download macOS artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: release-mac
+          path: release-assets
+      - name: Download Linux artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: release-linux
+          path: release-assets
+      - name: Publish GitHub Release (Retail POS)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.1.0
+          name: Retail POS
+          make_latest: true
+          files: release-assets/*
+          body: |
+            ## Retail POS — Desktop Installers
+
+            Download the installer for your operating system:
+            - **Windows:** `Retail-POS-Windows-Setup.exe`
+            - **macOS:** `Retail-POS-macOS.dmg` or `Retail-POS-macOS.zip`
+            - **Linux:** `Retail-POS-Linux.AppImage` or `Retail-POS-Linux.deb`

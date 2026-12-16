@@ -33,7 +33,7 @@
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  background: #f7f3f4;
+  background: #f8fafc;
   font-family: "DM Sans", sans-serif;
   padding: 20px;
 }
@@ -42,7 +42,7 @@
   background: #fff;
   padding: 48px 40px;
   border-radius: 20px;
-  box-shadow: 0 8px 40px rgba(192, 0, 38, 0.1);
+  box-shadow: 0 8px 40px rgba(37, 99, 235, 0.1);
   text-align: center;
   max-width: 380px;
   width: 100%;
@@ -56,14 +56,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fff0f2;
-  color: #c00026;
+  background: #eff6ff;
+  color: #2563eb;
   font-size: 28px;
   font-weight: 800;
 }
 
 .unauthorized-card h2 {
-  color: #c00026;
+  color: #2563eb;
   margin-bottom: 10px;
   font-size: 22px;
 }
@@ -76,7 +76,7 @@
 }
 
 .unauthorized-card button {
-  background: linear-gradient(135deg, #edb9c7, #e0a3b5);
+  background: linear-gradient(135deg, #93c5fd, #60a5fa);
   color: #fff;
   border: none;
   padding: 12px 32px;
@@ -84,6 +84,471 @@
   font-weight: 600;
   cursor: pointer;
   font-size: 14px;
-  box-shadow: 0 4px 14px rgba(237, 185, 199, 0.5);
+  box-shadow: 0 4px 14px rgba(147, 197, 253, 0.5);
   font-family: "DM Sans", sans-serif;
+}
+
+/* ── Global Workable Dark Mode (Full POS Coverage) ── */
+html.dark-mode,
+html.dark-mode body,
+html.dark-mode #root,
+html.dark-mode .page-layout,
+html.dark-mode .page-main,
+html.dark-mode .dashboard-container,
+html.dark-mode .main-content,
+html.dark-mode .invoices-page-container,
+html.dark-mode .unauthorized-page,
+html.dark-mode .login-right {
+  background: #0b1120 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Sidebar & Mobile Topbar */
+html.dark-mode .sidebar,
+html.dark-mode .dashboard-sidebar,
+html.dark-mode .mobile-topbar,
+html.dark-mode .sb-close-btn {
+  background: #111827 !important;
+  border-color: #1e293b !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark-mode .sb-brand,
+html.dark-mode .sidebar-brand {
+  border-color: #1e293b !important;
+}
+
+html.dark-mode .sb-brand-name {
+  color: #60a5fa !important;
+}
+
+html.dark-mode .sb-brand-sub,
+html.dark-mode .sb-date {
+  color: #94a3b8 !important;
+}
+
+html.dark-mode .sb-btn,
+html.dark-mode .sidebar-menu button {
+  color: #cbd5e1 !important;
+}
+
+html.dark-mode .sb-btn:hover,
+html.dark-mode .sidebar-menu button:hover {
+  background: rgba(59, 130, 246, 0.12) !important;
+  color: #93c5fd !important;
+}
+
+html.dark-mode .sb-item-wrap.active .sb-btn,
+html.dark-mode .sb-btn.active {
+  background: rgba(37, 99, 235, 0.22) !important;
+  color: #93c5fd !important;
+}
+
+html.dark-mode .sb-clock,
+html.dark-mode .sb-time-pill,
+html.dark-mode .sb-footer-time,
+html.dark-mode .sb-clock-box {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #93c5fd !important;
+}
+
+/* Headings & Text */
+html.dark-mode .page-title,
+html.dark-mode .section-title,
+html.dark-mode .da-table-header h3,
+html.dark-mode .products-heading {
+  color: #60a5fa !important;
+}
+
+html.dark-mode h1,
+html.dark-mode h2,
+html.dark-mode h3,
+html.dark-mode h4,
+html.dark-mode .stat-value,
+html.dark-mode .da-stat-value,
+html.dark-mode .kpi-value,
+html.dark-mode .da-chart-title,
+html.dark-mode .da-bar-total,
+html.dark-mode .table-header-title,
+html.dark-mode .card-title,
+html.dark-mode .history-summary-value,
+html.dark-mode .history-product-name,
+html.dark-mode .logout-modal-title,
+html.dark-mode .total-line.bold {
+  color: #f8fafc !important;
+}
+
+html.dark-mode .page-subtitle,
+html.dark-mode .stat-label,
+html.dark-mode .da-stat-label,
+html.dark-mode .da-chart-sub,
+html.dark-mode .kpi-label,
+html.dark-mode .kpi-sub,
+html.dark-mode .card-sub,
+html.dark-mode .remember-me,
+html.dark-mode .card-footer,
+html.dark-mode .pagination-text,
+html.dark-mode .stock-status-label,
+html.dark-mode .history-subtitle,
+html.dark-mode .history-summary-label,
+html.dark-mode .logout-modal-sub,
+html.dark-mode .history-time-sub,
+html.dark-mode .filter-group label,
+html.dark-mode .form-group label,
+html.dark-mode .da-leg-label,
+html.dark-mode .bar-label,
+html.dark-mode .bar-value {
+  color: #94a3b8 !important;
+}
+
+/* All Cards, Containers, Popovers, Modals */
+html.dark-mode .card,
+html.dark-mode .glass-card,
+html.dark-mode .stat-card,
+html.dark-mode .da-stat-card,
+html.dark-mode .da-chart-card,
+html.dark-mode .da-bar-card,
+html.dark-mode .kpi-card,
+html.dark-mode .filters-card,
+html.dark-mode .login-card,
+html.dark-mode .unauthorized-card,
+html.dark-mode .logout-modal,
+html.dark-mode .onedrive-popover,
+html.dark-mode .settings-squircle,
+html.dark-mode .settings-modal-card,
+html.dark-mode .modal,
+html.dark-mode .confirm-modal,
+html.dark-mode .modal-content-wrapper,
+html.dark-mode .modal-header,
+html.dark-mode .modal-body:not(.modal-body-invoice),
+html.dark-mode .modal-footer-actions,
+html.dark-mode .history-modal,
+html.dark-mode .history-modal-header,
+html.dark-mode .history-modal-body,
+html.dark-mode .history-modal-footer,
+html.dark-mode .history-summary-card,
+html.dark-mode .suggestions-dropdown,
+html.dark-mode .totals-summary {
+  background: #111827 !important;
+  border-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35) !important;
+}
+
+html.dark-mode .settings-squircle:hover {
+  background: #1e293b !important;
+  border-color: #3b82f6 !important;
+}
+
+html.dark-mode .settings-squircle .tile-title {
+  color: #f8fafc !important;
+}
+
+html.dark-mode .settings-squircle .tile-sub {
+  color: #94a3b8 !important;
+}
+
+html.dark-mode .settings-squircle .tile-icon-box {
+  background: rgba(59, 130, 246, 0.16) !important;
+  color: #60a5fa !important;
+}
+
+html.dark-mode .settings-squircle .tile-icon-box.is-alert {
+  background: rgba(239, 68, 68, 0.18) !important;
+  color: #f87171 !important;
+}
+
+html.dark-mode .settings-squircle .tile-pill {
+  background: rgba(59, 130, 246, 0.16) !important;
+  color: #93c5fd !important;
+}
+
+html.dark-mode .settings-squircle .tile-pill.is-alert {
+  background: rgba(239, 68, 68, 0.18) !important;
+  color: #fca5a5 !important;
+}
+
+html.dark-mode .suggestions-dropdown li,
+html.dark-mode .suggestion-item {
+  background: #111827 !important;
+  color: #f1f5f9 !important;
+  border-color: #1e293b !important;
+}
+
+html.dark-mode .suggestions-dropdown li:hover,
+html.dark-mode .suggestion-item:hover {
+  background: #1e293b !important;
+}
+
+html.dark-mode .suggestion-label {
+  color: #94a3b8 !important;
+}
+
+/* Tables */
+html.dark-mode .products-table th,
+html.dark-mode .history-table th,
+html.dark-mode table th {
+  background: #0f172a !important;
+  color: #93c5fd !important;
+  border-color: #1e293b !important;
+}
+
+html.dark-mode .products-table td,
+html.dark-mode .history-table td,
+html.dark-mode table td {
+  color: #e2e8f0 !important;
+  border-color: #1e293b !important;
+}
+
+html.dark-mode .products-table tbody tr:hover,
+html.dark-mode .table-row-hover:hover {
+  background: #172033 !important;
+}
+
+html.dark-mode .report-expanded-parent {
+  background: #172033 !important;
+}
+
+html.dark-mode .report-sub-row {
+  background: #0f172a !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark-mode .void-row {
+  background: #0f172a !important;
+}
+
+html.dark-mode .table-total-row,
+html.dark-mode .table-total-row td {
+  background: #1e3a8a !important;
+  color: #f8fafc !important;
+}
+
+html.dark-mode .row-num,
+html.dark-mode .calc-cell {
+  color: #cbd5e1 !important;
+}
+
+html.dark-mode .sku-badge,
+html.dark-mode .da-inv-count {
+  background: #1e293b !important;
+  color: #93c5fd !important;
+  border-color: #334155 !important;
+}
+
+html.dark-mode .stock-count-text,
+html.dark-mode .da-leg-val {
+  color: #f1f5f9 !important;
+}
+
+html.dark-mode .stock-bar-bg {
+  background: #334155 !important;
+}
+
+/* Charts & Widgets */
+html.dark-mode .bar-grid-row {
+  border-color: #1e293b !important;
+}
+
+html.dark-mode .bar-tooltip {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark-mode .backup-widget.glass {
+  background: rgba(17, 24, 39, 0.9) !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark-mode .da-bar-switcher {
+  background: #0f172a !important;
+  border-color: #1e293b !important;
+}
+
+html.dark-mode .da-switch-btn {
+  color: #94a3b8 !important;
+}
+
+html.dark-mode .da-switch-btn.active {
+  background: #2563eb !important;
+  color: #fff !important;
+}
+
+/* Inputs, Selects & Secondary Buttons */
+html.dark-mode input,
+html.dark-mode select,
+html.dark-mode textarea,
+html.dark-mode .filter-input,
+html.dark-mode .search-box input,
+html.dark-mode .history-date-input,
+html.dark-mode .discount-input {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+html.dark-mode input::placeholder {
+  color: #64748b !important;
+}
+
+html.dark-mode .btn-secondary,
+html.dark-mode .btn-action-view,
+html.dark-mode .pagination-btn,
+html.dark-mode .history-chip-btn,
+html.dark-mode .history-close-btn,
+html.dark-mode .action-btn,
+html.dark-mode .modal-close-btn:hover {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+html.dark-mode .history-chip-btn.active {
+  background: #2563eb !important;
+  color: #fff !important;
+  border-color: #2563eb !important;
+}
+
+html.dark-mode .status-badge.active {
+  background: rgba(34, 197, 94, 0.16) !important;
+  color: #4ade80 !important;
+}
+
+html.dark-mode .status-badge.voided {
+  background: rgba(59, 130, 246, 0.18) !important;
+  color: #93c5fd !important;
+}
+
+html.dark-mode .totals-summary .total-line {
+  background: #111827 !important;
+  color: #e2e8f0 !important;
+  border-color: #1e293b !important;
+}
+
+html.dark-mode .totals-summary .total-line.pink {
+  background: #1e3a8a !important;
+  color: #f8fafc !important;
+}
+
+/* Keep A4 Printable Tax Invoice crisp white paper in all themes */
+html.dark-mode .printable-invoice,
+html.dark-mode .printable-invoice * {
+  color: #000 !important;
+}
+
+html.dark-mode .printable-invoice {
+  background: #fff !important;
+}
+
+html.dark-mode .printable-invoice th,
+html.dark-mode .printable-invoice .items-header th {
+  background: #dbeafe !important;
+  color: #0f172a !important;
+  border-color: #000 !important;
+}
+
+html.dark-mode .printable-invoice td {
+  background: transparent !important;
+  color: #000 !important;
+  border-color: #000 !important;
+}
+
+html.dark-mode .printable-invoice .trn-row,
+html.dark-mode .printable-invoice .footer-pink,
+html.dark-mode .printable-invoice .col-total {
+  background: #eff6ff !important;
+}
+
+html.dark-mode .printable-invoice .items-header .col-total {
+  background: #dbeafe !important;
+}
+
+html.dark-mode .logout-modal-btn.cancel {
+  background: #1e293b !important;
+  color: #93c5fd !important;
+}
+
+html.dark-mode .logout-modal-btn.confirm {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+html.dark-mode .settings-summary-strip {
+  background: #111827 !important;
+  border-color: #1e293b !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark-mode .settings-summary-strip strong {
+  color: #f8fafc !important;
+}
+
+/* Responsive 4x2 Squircle Grid for Settings */
+.settings-squircle-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+@media (max-width: 1180px) {
+  .settings-squircle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .settings-squircle-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.settings-squircle:hover {
+  transform: translateY(-3px);
+  border-color: #93c5fd !important;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.12) !important;
+}
+
+/* iOS Toggle Switch */
+.ios-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 56px;
+  height: 30px;
+  padding: 3px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+  flex-shrink: 0;
+}
+
+.ios-switch.is-light {
+  background-color: #cbd5e1;
+}
+
+.ios-switch.is-dark {
+  background-color: #2563eb;
+}
+
+.ios-switch-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  color: #2563eb;
+}
+
+.ios-switch.is-dark .ios-switch-thumb {
+  transform: translateX(26px);
+  color: #1d4ed8;
 }
