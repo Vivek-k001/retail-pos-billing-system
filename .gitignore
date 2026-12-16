@@ -1,0 +1,21 @@
+node_modules/
+dist/
+dist-electron/
+out/
+release/
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.local
+*.log
+app-stderr.log
+app-stdout.log
+customer-details/
+Invoice History/
+.vscode/
+Thumbs.db
+.DS_Store
+pdf_preview/
+pdf_preview_handover/
+guide_preview/
