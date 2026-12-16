@@ -11,7 +11,8 @@
     "start": "npm --prefix backend start",
     "electron:dev": "npx --yes @electron/rebuild -v 42.4.1 -m backend && electron .",
     "electron:build": "npm run build && npx --yes @electron/rebuild -v 42.4.1 -m backend && electron-builder",
-    "electron:build:mac": "npm run build && npx --yes @electron/rebuild -v 42.4.1 -m backend && electron-builder --mac"
+    "electron:build:mac": "npm run build && npx --yes @electron/rebuild -v 42.4.1 -m backend && electron-builder --mac",
+    "electron:build:linux": "npm run build && npx --yes @electron/rebuild -v 42.4.1 -m backend && electron-builder --linux"
   },
   "dependencies": {
     "better-sqlite3": "^12.11.1",
@@ -55,6 +56,14 @@
       "category": "public.app-category.business",
       "icon": "frontend/public/logo.png",
       "identity": null
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Office",
+      "icon": "frontend/public/logo.png"
     },
     "dmg": {
       "title": "Retail POS"

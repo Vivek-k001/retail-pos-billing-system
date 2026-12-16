@@ -63,7 +63,12 @@ function createWindow() {
     height: 800,
     show: false,
     title: "Retail POS",
-    icon: path.join(__dirname, "frontend", "public", "logo1.ico"),
+    icon: path.join(
+      __dirname,
+      "frontend",
+      "public",
+      process.platform === "win32" ? "logo1.ico" : "logo.png"
+    ),
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,

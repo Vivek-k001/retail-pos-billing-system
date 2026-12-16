@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Windows%20(.exe)%20%7C%20macOS%20(.dmg%20%2F%20.zip)-0f172a?style=for-the-badge" alt="Supported Platforms: Windows and macOS" />
+  <img src="https://img.shields.io/badge/Platform-Windows%20(.exe)%20%7C%20macOS%20(.dmg%20%2F%20.zip)%20%7C%20Linux%20(.AppImage%20%2F%20.deb)-2563eb?style=for-the-badge" alt="Supported Platforms: Windows, macOS, and Linux" />
 </p>
 
 ---
@@ -17,7 +17,7 @@
 ## Key Features
 
 <p align="center">
-  <img src="assets/features-overview.jpg" alt="Retail POS Key Features Overview" width="100%" />
+  <img src="assets/features-overview.jpg" alt="Retail POS Complete Feature Overview" width="100%" />
 </p>
 
 ---
@@ -26,5 +26,6 @@
 
 - **Windows** — Native desktop installer (`.exe` via NSIS)
 - **macOS** — Native Apple disk image & archive (`.dmg` / `.zip`)
+- **Linux** — Portable `.AppImage` & Debian/Ubuntu `.deb` package
 
-> Automated Windows and macOS builds are generated via GitHub Actions on every push to `main` and available under the repository's **Actions** tab.
+> Automated Windows, macOS, and Linux builds are generated via GitHub Actions on every push to `main` and available under the repository's **Actions** tab.
